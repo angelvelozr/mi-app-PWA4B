@@ -51,6 +51,7 @@
                 <th>Existencias</th>
                 <th>Categoría ID</th>
                 <th>Nombre Categoría</th>
+                <th>Acciones</th>
             </tr>
         </thead>
         <tbody>
@@ -62,6 +63,10 @@
                     <td><?= $producto['stock'] ?></td>
                     <td><?= $producto['categoria_id'] ?></td>
                     <td><?= $producto['categoria_nombre'] ?></td>
+                    <td>
+                        <a href="editar-producto.php?id=<?= $producto['id'] ?>">Editar</a>
+                        <a href="eliminar-producto.php?id=<?= $producto['id'] ?>">Eliminar</a>
+                    </td>
                 </tr>
             <?php endforeach; ?>
         </tbody>
