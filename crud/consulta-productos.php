@@ -17,9 +17,10 @@
 
         // 2. Preparar la consulta SQL para recuperar los datos en la tabla productos
         try {
-            $sql = "SELECT id, nombre, precio, stock, categoria_id 
-                    FROM productos
-                    ORDER BY nombre ASC
+            $sql = "SELECT p.id, p.nombre, p.precio, p.stock, p.categoria_id, c.nombre AS categoria_nombre
+                    FROM productos AS p
+                    INNER JOIN categorias AS c ON p.categoria_id = c.id
+                    ORDER BY p.nombre ASC
                     ;";
 
             $result =$conn->query($sql); // Ejecutar la consulta SQL
@@ -49,6 +50,7 @@
                 <th>Precio</th>
                 <th>Existencias</th>
                 <th>Categoría ID</th>
+                <th>Nombre Categoría</th>
             </tr>
         </thead>
         <tbody>
@@ -59,6 +61,7 @@
                     <td><?= $producto['precio'] ?></td>
                     <td><?= $producto['stock'] ?></td>
                     <td><?= $producto['categoria_id'] ?></td>
+                    <td><?= $producto['categoria_nombre'] ?></td>
                 </tr>
             <?php endforeach; ?>
         </tbody>
